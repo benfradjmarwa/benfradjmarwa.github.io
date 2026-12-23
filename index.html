@@ -8,7 +8,8 @@
 <meta name="description" content="Marwa Ben Fradj — Data Analyst / BI, Business Analyst et QA Tester à Tunis. Tableaux de bord, analyse de données, tests et IA générative.">
 <meta property="og:title" content="Marwa Ben Fradj — Data Analyst, Business Analyst & QA">
 <meta property="og:description" content="Tableaux de bord, analyse de données, tests logiciels et IA générative.">
-<meta property="og:image" content="photo.jpg">
+<meta property="og:image" content="https://benfradjmarwa.github.io/photo.jpg">
+<meta property="og:url" content="https://benfradjmarwa.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -113,10 +114,10 @@ header.mini .logo .short{opacity:1;transform:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .pic{position:relative;justify-self:center;width:min(100%,430px)}
 .pic::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:32px;background:var(--navy)}
-.pic img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px}
+.pic img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:32px}
 .pic .badge{position:absolute;left:-28px;bottom:36px;background:var(--card);border-radius:18px;padding:12px 18px;box-shadow:0 12px 30px rgba(0,0,0,.14);display:flex;gap:12px;align-items:center;font-size:14px}
 .pic .badge strong{display:block;font:800 22px Manrope,sans-serif;color:var(--rose)}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.pic{width:min(62%,280px);order:-1}.pic .badge{left:-12px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.pic{width:min(62%,280px);order:-1;margin-bottom:28px}.pic .badge{left:-12px;bottom:-30px;padding:8px 14px}.pic .badge strong{font-size:18px}}
 </style>
 <section id="accueil">
   <div class="wrap hero">
@@ -133,7 +134,7 @@ header.mini .logo .short{opacity:1;transform:none}
     </div>
     <div class="pic">
       <img src="photo.jpg" alt="Portrait de Marwa Ben Fradj" width="700" height="852">
-      <div class="badge"><span data-ic="award"></span><div><strong>4</strong><span data-t="certn">certifications en 2026</span></div></div>
+      <div class="badge"><span data-ic="award"></span><div><strong>5</strong><span data-t="certn">certifications en 2026</span></div></div>
     </div>
   </div>
 </section>
@@ -243,7 +244,7 @@ header.mini .logo .short{opacity:1;transform:none}
 .x::after{content:"";position:absolute;left:141px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--rose);border:3px solid var(--bg)}
 .xc{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px}
 .xc .mono{width:72px;height:72px;font-size:20px;border-radius:18px}
-.xlogo{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:8px}.xlogo img{max-width:100%;max-height:100%;object-fit:contain}
+.xlogo{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:8px}.xlogo img{max-width:100%;max-height:100%;object-fit:contain}
 .xh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
 .xh h3{font-size:21px}
 .loc{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;background:var(--rose2);color:var(--rose);padding:4px 12px;border-radius:999px;align-self:start}
@@ -312,9 +313,9 @@ footer{padding:30px 0;color:var(--soft);font-size:14px;text-align:center;border-
         <h3 data-t="fh">Parlons de votre besoin</h3>
         <label><span data-t="fn">Nom complet</span><input id="f-name" name="name" required autocomplete="name"></label>
         <label><span data-t="fe">E-mail</span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
-        <label><span data-t="fs">Objet</span><input id="f-subject" name="_subject"></label>
+        <label><span data-t="fs">Objet</span><input id="f-subject" name="subject"></label>
         <label><span data-t="fm">Message</span><textarea id="f-msg" name="message" required></textarea></label>
-        <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit"><span data-t="fb">Envoyer le message</span><span data-ic="arrow"></span></button>
         <p id="msg" role="status"></p>
       </form>
@@ -451,8 +452,13 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   const f=new FormData(form);
   if(!f.get('name')||!/^\S+@\S+\.\S+$/.test(f.get('email')||'')||!f.get('message')){msg.textContent=t('fill');return}
   if(!/github\.io$/.test(location.hostname)){msg.textContent=t('offline');return}
-  try{const r=await fetch('https://formsubmit.co/ajax/benfradj.marwa@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:f});
-    if(!r.ok)throw 0;msg.textContent=t('ok');form.reset()}catch(err){msg.textContent=t('err')}});
+  if(f.get('botcheck'))return;
+  const data=Object.fromEntries(f);delete data.botcheck;
+  data.access_key='66234455-678f-488d-91fb-34f0f9aa5a22';data.from_name='Portfolio benfradjmarwa.github.io';
+  data.subject=data.subject?('Portfolio : '+data.subject):'Nouveau message depuis le portfolio';
+  msg.textContent='…';
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json();if(!j.success)throw 0;msg.textContent=t('ok');form.reset()}catch(err){msg.textContent=t('err')}});
 
 apply();tick();
 }
