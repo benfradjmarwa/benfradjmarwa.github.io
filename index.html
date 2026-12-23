@@ -57,13 +57,13 @@ header.mini .logo .short{opacity:1;transform:none}
 .ring{border:1.5px solid var(--line)}
 .lang{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
 .sep{width:1px;height:28px;background:var(--line);margin:0 4px}
-.cv{position:relative}
+.cvbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--rose);color:#fff;font-weight:600;text-decoration:none}
 .cv summary{list-style:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--rose);color:#fff;font-weight:600;cursor:pointer}
 .cv summary::-webkit-details-marker{display:none}
 .cv .menu{position:absolute;right:0;top:56px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;width:250px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
 .cv .menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
 .cv .menu a:hover{background:var(--tint)}
-@media(max-width:760px){.soc,.sep{display:none}.cv summary [data-t]{display:none}.cv summary{padding:0 14px}.logo .full{opacity:0}.logo .short{opacity:1;transform:none}}
+@media(max-width:760px){.soc,.sep{display:none}.cvbtn [data-t]{display:none}.cvbtn{padding:0 14px}.logo .full{opacity:0}.logo .short{opacity:1;transform:none}}
 </style>
 <header id="top">
   <div class="in">
@@ -74,14 +74,7 @@ header.mini .logo .short{opacity:1;transform:none}
     <button class="hic ring" id="theme" type="button" aria-label="Mode sombre" data-ic="moon"></button>
     <button class="lang" id="lang" type="button" aria-label="Change language"><span data-ic="globe"></span><span id="langl">EN</span></button>
     <span class="sep"></span>
-    <details class="cv" id="cvmenu">
-      <summary><span data-t="cv">Télécharger CV</span><span data-ic="download"></span></summary>
-      <div class="menu">
-        <a href="cv/CV_Marwa_Ben_Fradj_Data_Analyst_BI.pdf" download>CV Data Analyst / BI <span data-ic="download"></span></a>
-        <a href="cv/CV_Marwa_Ben_Fradj_Business_Analyst.pdf" download>CV Business Analyst <span data-ic="download"></span></a>
-        <a href="cv/CV_Marwa_Ben_Fradj_QA_Testeur.pdf" download>CV QA Tester <span data-ic="download"></span></a>
-      </div>
-    </details>
+    <a class="cvbtn" href="cv/CV_Marwa_Ben_Fradj.pdf" download><span data-t="cv">Télécharger CV</span><span data-ic="download"></span></a>
   </div>
 </header>
 
@@ -432,7 +425,6 @@ document.getElementById('lang').addEventListener('click',()=>{L=L==='fr'?'en':'f
 
 document.getElementById('skf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){skF=b.dataset.f;drawSkills()}});
 document.getElementById('pjf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pjF=b.dataset.f;drawProjects()}});
-document.addEventListener('click',e=>{const m=document.getElementById('cvmenu');if(m.open&&!m.contains(e.target))m.open=false});
 
 let cur='accueil';
 function mark(id){cur=id;document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.s===id))}
